@@ -37,6 +37,17 @@ sudo groupmod -a -U debian,<users> ssh-allowed
 
 The server is now ready!
 
+#### Project management (Using ServerManager)
+
+Using our little utility, you can execute any docker compose commands on any
+projects available:
+```bash
+./sm <project> <action|deploy|clean> [args...]
+```
+
+You may also use our shortcuts actions like `deploy` to cleanly (re)create
+project container(s), or `clean` to erase any trace of a project.
+
 ## License
 Pimous Servers (Organization, Scripts and Docker files)  
 Copyright &copy; 2025 - Pimous Dev. (https://www.pimous.dev/)
