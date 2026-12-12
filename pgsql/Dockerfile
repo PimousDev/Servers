@@ -13,7 +13,7 @@
 # No copy of the license is bundled with the script. Please see
 # https://www.gnu.org/licenses/.
 
-FROM postgres:18.3-alpine3.23
+FROM postgres:18-alpine
 
 ENV PGUSER=postgres
 ENV PGHOME=/var/lib/postgresql

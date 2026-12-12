@@ -13,12 +13,12 @@
 # No copy of the license is bundled with the script. Please see
 # https://www.gnu.org/licenses/.
 
-FROM caddy:2.11.2-builder-alpine AS builder
+FROM caddy:2-builder-alpine AS builder
 
 RUN xcaddy build \
 	--with github.com/caddy-dns/infomaniak
 
-FROM caddy:2.11.2-alpine
+FROM caddy:2-alpine
 
 ENV CYUSER=caddy
 ENV CYCONFIG=/etc/caddy

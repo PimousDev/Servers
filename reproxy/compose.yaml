@@ -4,7 +4,7 @@ services:
   reproxy:
     container_name: ps_con_www-reproxy_main
 
-    image: pimousservers/reproxy:2.11.2-alpine
+    image: pimousservers/reproxy:2-alpine
     build:
       context: resource
       dockerfile: ../Dockerfile

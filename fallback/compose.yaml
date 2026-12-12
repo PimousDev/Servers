@@ -4,7 +4,7 @@ services:
   fallback:
     container_name: ps_con_www-fallback_main
 
-    image: pimousservers/fallback:2.11.2-alpine
+    image: pimousservers/fallback:2-alpine
     build:
       context: resource
       dockerfile: ../Dockerfile

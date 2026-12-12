@@ -4,7 +4,7 @@ services:
   pgsql:
     container_name: ps_con_dbs-pgsql_main
 
-    image: pimousservers/pgsql:17.4-alpine3.21
+    image: pimousservers/pgsql:18-alpine
     build:
       context: resource
       dockerfile: ../Dockerfile
