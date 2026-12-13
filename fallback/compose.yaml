@@ -10,9 +10,6 @@ services:
       dockerfile: ../Dockerfile
       network: host
 
-    volumes:
-      - vol-config:/config
-      - vol-data:/data
     configs:
       - caddyFile
 
@@ -24,11 +21,6 @@ services:
 
     restart: unless-stopped
 
-volumes:
-  vol-config:
-    name: ps_vol_www-fallback_config
-  vol-data:
-    name: ps_vol_www-fallback_data
 configs:
   caddyFile:
     name: ps_cnf_www-fallback_config
