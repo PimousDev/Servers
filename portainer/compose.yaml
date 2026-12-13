@@ -18,7 +18,7 @@ services:
 
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "portainer", "--healthcheck"]
+      test: ["CMD", "wget", "--spider", "http://localhost:9000/api/status"]
       start_period: 10s
       start_interval: 1s
       interval: 5m
