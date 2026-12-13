@@ -24,14 +24,27 @@ ENV CYUSER=caddy
 ENV CYCONFIG=/etc/caddy
 ENV CYROOT=/usr/share/caddy
 
+# Unpriviliged user
+RUN addgroup -S $CYUSER
+RUN adduser -S $CYUSER -G $CYUSER -h $CYROOT
+
+RUN chown -R $CYUSER:$CYUSER $XDG_CONFIG_HOME $XDG_DATA_HOME
+
+# Service files
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 
-# Unprivileged user
-RUN	addgroup -S $CYUSER
-RUN adduser -S -G $CYUSER -h $CYROOT $CYUSER
+# Healthcheck
+COPY --from=ghcr.io/tarampampam/microcheck:1 /bin/httpcheck /bin/httpcheck
+HEALTHCHECK \
+	--start-period=10s \
+	--start-interval=1s \
+	--interval=5m \
+	--timeout=10s \
+	--retries=3 \
+	CMD /bin/httpcheck http://localhost:2019/metrics
 
-RUN chown -R $CYUSER:$CYUSER $XDG_CONFIG_HOME $XDG_DATA_HOME $CYROOT
-
+# Running
 USER $CYUSER
 
-CMD ["caddy", "run", "--config", "/caddyFile"]
+ENTRYPOINT ["sh", "-c"]
+CMD ["caddy run --config /caddyFile"]

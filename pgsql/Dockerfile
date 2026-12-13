@@ -19,11 +19,23 @@ ENV PGUSER=postgres
 ENV PGHOME=/var/lib/postgresql
 ENV ENTRYPOINT_DIR=/docker-entrypoint-initdb.d
 
+# Unpriviliged user
 COPY --chown=$PGUSER:$PGUSER --chmod=0600 *.key $PGHOME
 
+# Service files
 COPY *.sql $ENTRYPOINT_DIR
 
-CMD ["postgres", \
-	"-c", "config_file=/config", \
-	"-c", "hba_file=/hba" \
-]
+# Healthcheck
+HEALTHCHECK \
+	--start-period=20s \
+	--start-interval=2s \
+	--interval=30s \
+	--timeout=5s \
+	--retries=3 \
+	CMD pg_isready -d postgres
+
+# Running
+USER $PGUSER
+
+ENTRYPOINT ["sh", "-c"]
+CMD ["postgres -c config_file=/config -c hba_file=/hba"]

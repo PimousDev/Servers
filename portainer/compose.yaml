@@ -17,6 +17,13 @@ services:
           - container.s0.pimous.local
 
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "portainer", "--healthcheck"]
+      start_period: 10s
+      start_interval: 1s
+      interval: 5m
+      timeout: 20s
+      retries: 3
 
 volumes:
   data:

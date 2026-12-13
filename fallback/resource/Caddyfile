@@ -14,6 +14,10 @@
 	auto_https off
 }
 
+:2019 {
+	metrics /metrics
+}
+
 :80 {
 	log default
 
